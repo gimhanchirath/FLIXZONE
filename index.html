@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#08090d">
+  <title>FLIXZONE — Stream beyond limits</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient"></div>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">F</span><span>FLIX<span class="brand-accent">ZONE</span></span></a>
+    <nav class="main-nav"><a class="active" href="#home">Home</a><a href="#movies">Movies</a><a href="#series">TV Series</a><a href="#trending">Trending</a></nav>
+    <div class="top-actions">
+      <button class="icon-btn" id="searchOpen" aria-label="Search">⌕</button>
+      <button class="admin-trigger" id="adminOpen">Admin</button>
+      <button class="profile" title="Profile">G</button>
+    </div>
+  </header>
+
+  <main id="home">
+    <section class="hero">
+      <div class="hero-backdrop"></div><div class="hero-shade"></div>
+      <div class="hero-content">
+        <div class="eyebrow"><span class="live-dot"></span> FLIXZONE ORIGINALS <span class="eyebrow-line"></span> FEATURED</div>
+        <h1>THE LAST<br><em>FRONTIER</em></h1>
+        <div class="hero-meta"><span class="rating">★ 8.9</span><span>2026</span><span class="meta-dot"></span><span>Action · Sci-Fi</span><span class="meta-dot"></span><span>2h 08m</span><span class="quality">4K UHD</span></div>
+        <p class="hero-copy">Beyond the edge of the known world, one crew must decide what humanity is willing to become to survive.</p>
+        <div class="hero-buttons"><button class="btn-primary" id="heroPlay"><span>▶</span> Watch now</button><button class="btn-glass" id="heroInfo">ⓘ &nbsp; More info</button></div>
+        <div class="hero-progress"><span></span></div><div class="hero-footnote">01 <b>/</b> 04 <span> • &nbsp; FEATURED THIS WEEK</span></div>
+      </div>
+      <div class="hero-side-label">SCROLL TO EXPLORE <span>↓</span></div>
+    </section>
+
+    <section class="content-wrap">
+      <div class="quick-filters">
+        <div><span class="section-kicker">YOUR NEXT OBSESSION</span><h2>Explore <span>FLIXZONE</span></h2></div>
+        <div class="filter-pills" id="filters"><button class="selected" data-filter="All">All</button><button data-filter="Action">Action</button><button data-filter="Drama">Drama</button><button data-filter="Sci-Fi">Sci-Fi</button><button data-filter="Comedy">Comedy</button></div>
+      </div>
+      <section class="shelf" id="trending"><div class="shelf-heading"><div><span class="section-kicker">CAN'T MISS</span><h3>Trending now</h3></div><a href="#movies">View all <span>↗</span></a></div><div class="poster-row" id="trendingRow"></div></section>
+      <section class="shelf" id="movies"><div class="shelf-heading"><div><span class="section-kicker">HANDPICKED FOR YOU</span><h3>Popular movies</h3></div><a href="#movies">View all <span>↗</span></a></div><div class="poster-row" id="popularRow"></div></section>
+      <section class="wide-promo"><div><span class="section-kicker">ONE ACCOUNT. EVERY SCREEN.</span><h3>Your stories.<br><em>Anywhere.</em></h3><p>Pick up right where you left off, on any device.</p><button class="btn-outline" id="learnMore">Discover FLIXZONE <span>→</span></button></div><div class="device-art"><div class="device-screen screen-back"></div><div class="device-screen screen-front"><div class="screen-play">▶</div></div><div class="device-glow"></div></div></section>
+      <section class="shelf" id="series"><div class="shelf-heading"><div><span class="section-kicker">BINGE-WORTHY</span><h3>Top TV series</h3></div><a href="#series">View all <span>↗</span></a></div><div class="poster-row" id="seriesRow"></div></section>
+      <footer><a class="brand footer-brand" href="#"><span class="brand-mark">F</span><span>FLIX<span class="brand-accent">ZONE</span></span></a><span>Stories worth staying in for.</span><span>© 2026 FLIXZONE · Demo experience</span></footer>
+    </section>
+  </main>
+
+  <div class="search-overlay" id="searchOverlay"><div class="search-panel"><button class="close-btn" id="searchClose">×</button><span class="section-kicker">FIND YOUR NEXT WATCH</span><input id="searchInput" placeholder="Search movies, series..." autocomplete="off"><div id="searchResults" class="search-results"><p>Try a title, genre or year.</p></div></div></div>
+  <div class="detail-overlay" id="detailOverlay"><div class="detail-card"><button class="close-btn" id="detailClose">×</button><div class="detail-art" id="detailArt"></div><div class="detail-info"><span class="section-kicker">FLIXZONE COLLECTION</span><h2 id="detailTitle">Title</h2><div class="hero-meta" id="detailMeta"></div><p id="detailDesc"></p><div class="detail-actions"><button class="btn-primary" id="detailPlay">▶ &nbsp; Play trailer</button><button class="btn-glass" id="saveTitle">＋ My list</button></div></div></div></div>
+  <div class="admin-overlay" id="adminOverlay">
+    <section class="admin-panel" aria-label="FLIXZONE Admin Panel">
+      <button class="admin-close" id="adminClose" aria-label="Close">×</button>
+      <div id="adminLoginView">
+        <span class="section-kicker">FLIXZONE CONTROL ROOM</span><h2>Admin sign in</h2>
+        <p>Sign in with the admin account created in Firebase Authentication.</p>
+        <label for="adminEmail">Email</label><input id="adminEmail" type="email" autocomplete="username" placeholder="admin@example.com">
+        <label for="adminPassword">Password</label><input id="adminPassword" type="password" autocomplete="current-password" placeholder="Your password">
+        <div class="admin-actions"><button id="adminLogin">Sign in</button></div>
+      </div>
+      <div id="adminDashboard" hidden>
+        <span class="section-kicker">CONTENT MANAGEMENT</span><h2>Manage titles</h2><p id="adminSignedIn"></p>
+        <form id="movieForm">
+          <input id="movieId" type="hidden">
+          <div class="admin-grid">
+            <div><label for="movieTitle">Movie / Series title *</label><input id="movieTitle" required maxlength="100"></div>
+            <div><label for="movieYear">Year *</label><input id="movieYear" type="number" min="1888" max="2100" required></div>
+            <div><label for="movieGenre">Genre *</label><input id="movieGenre" required placeholder="Action, Drama..."></div>
+            <div><label for="movieType">Type *</label><select id="movieType"><option value="MOVIE">Movie</option><option value="SERIES">TV Series</option></select></div>
+            <div><label for="movieRating">Rating</label><input id="movieRating" type="number" min="0" max="10" step="0.1" value="0"></div>
+            <div><label for="moviePoster">Poster image URL *</label><input id="moviePoster" type="url" required placeholder="https://..."></div>
+          </div>
+          <label for="movieDesc">Description</label><textarea id="movieDesc" maxlength="1000"></textarea>
+          <div class="admin-actions"><button type="submit" id="movieSave">Save title</button><button type="button" class="secondary" id="movieReset">Clear form</button><button type="button" class="secondary" id="adminLogout">Sign out</button></div>
+        </form>
+        <div class="admin-list"><h3>Titles in database</h3><div id="adminMovieList"><p>Loading...</p></div></div>
+      </div>
+      <div class="admin-status" id="adminStatus" role="status"></div>
+    </section>
+  </div>
+  <div class="toast" id="toast"></div>
+  <script type="module" src="app.js"></script>
+</body></html>
