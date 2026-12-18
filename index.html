@@ -1,84 +1,56 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#08090d">
-  <title>FLIXZONE — Stream beyond limits</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090b12">
+<title>CineWorld — Discover Movies</title>
+<style>
+:root{--bg:#090b12;--panel:#111522;--panel2:#171d2c;--text:#f4f5f8;--muted:#9aa3b5;--gold:#f5b942;--line:#252c3d}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 75% -10%,#26304a 0,transparent 38%),var(--bg);color:var(--text);font:15px/1.5 Inter,system-ui,Arial,sans-serif}
+header{position:sticky;top:0;z-index:5;background:#090b12eF;backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.nav{max-width:1240px;margin:auto;padding:16px 22px;display:flex;align-items:center;gap:28px}.brand{font-size:25px;font-weight:900;letter-spacing:-1px;white-space:nowrap}.brand span{color:var(--gold)}nav{display:flex;gap:20px;flex:1}nav a{color:var(--muted);text-decoration:none;font-weight:650}nav a:hover{color:white}
+.actions{display:flex;gap:9px;align-items:center}.search{width:min(28vw,260px);background:#171d2b;border:1px solid var(--line);border-radius:999px;padding:10px 15px;color:white;outline:none}.search:focus{border-color:var(--gold)}button{cursor:pointer;border:0;border-radius:999px;padding:10px 15px;font-weight:750}.gold{background:var(--gold);color:#17120a}.ghost{background:#1a2030;color:#e9edf5;border:1px solid var(--line)}
+main{max-width:1240px;margin:auto;padding:28px 22px 70px}.hero{min-height:370px;border-radius:25px;overflow:hidden;position:relative;background:linear-gradient(90deg,#101522 5%,#101522dc 45%,#10152233),url('https://image.tmdb.org/t/p/original/8b8R8l88Qje9dn9OE8PY05NXL1X.jpg') center 35%/cover;display:flex;align-items:end;padding:42px;margin-bottom:34px;border:1px solid #ffffff12}.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#090b12 0%,transparent 70%);pointer-events:none}.hero-content{position:relative;z-index:1;max-width:560px}.eyebrow{color:var(--gold);font-weight:850;letter-spacing:2px;text-transform:uppercase;font-size:12px}.hero h1{font-size:clamp(34px,5vw,58px);line-height:1.02;margin:12px 0}.hero p{color:#d1d5df;max-width:480px}.section-head{display:flex;align-items:end;justify-content:space-between;gap:16px;margin:30px 0 16px}.section-head h2{margin:0;font-size:25px}.section-head p{margin:4px 0 0;color:var(--muted)}.tabs{display:flex;gap:8px;flex-wrap:wrap}.tab{background:#171d2b;color:#aeb7c8;border:1px solid var(--line)}.tab.active{background:var(--gold);color:#17120a;border-color:var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px}.movie{min-width:0;cursor:pointer}.poster{aspect-ratio:2/3;background:#1a2030;border-radius:13px;overflow:hidden;position:relative;border:1px solid #ffffff12;transition:.2s}.movie:hover .poster{transform:translateY(-5px);box-shadow:0 15px 35px #0008}.poster img{width:100%;height:100%;object-fit:cover;display:block}.rating{position:absolute;top:9px;left:9px;background:#090b12e8;padding:5px 8px;border-radius:7px;font-size:12px;font-weight:850;color:var(--gold)}.movie h3{font-size:15px;margin:10px 0 2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.meta{font-size:12px;color:var(--muted)}.empty,.notice{padding:28px;text-align:center;color:var(--muted);background:var(--panel);border:1px solid var(--line);border-radius:15px;grid-column:1/-1}.notice{margin:18px 0;text-align:left}.notice strong{color:white}.footer{border-top:1px solid var(--line);padding:25px 0;color:var(--muted);text-align:center;margin-top:55px;font-size:13px}
+.modal{position:fixed;inset:0;z-index:20;background:#000b;display:none;align-items:center;justify-content:center;padding:18px}.modal.show{display:flex}.dialog{background:#111522;border:1px solid var(--line);border-radius:20px;width:min(760px,100%);max-height:90vh;overflow:auto;padding:22px;position:relative}.close{float:right;background:#242b3b;color:white}.detail{display:grid;grid-template-columns:220px 1fr;gap:22px;margin-top:20px}.detail img{width:100%;border-radius:12px}.detail h2{font-size:30px;line-height:1.1;margin:5px 0 10px}.detail p{color:#c2c9d6}.key-input{width:100%;padding:12px;background:#090d17;border:1px solid var(--line);border-radius:10px;color:white;margin:8px 0 12px}.small{font-size:12px;color:var(--muted)}.load{color:var(--muted);padding:30px 0}
+@media(max-width:900px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.nav{gap:15px}nav{gap:12px}}
+@media(max-width:650px){.nav{flex-wrap:wrap;padding:13px 16px}.brand{font-size:22px}nav{order:3;width:100%;overflow:auto}.actions{margin-left:auto}.search{width:42vw}.hero{min-height:330px;padding:25px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.section-head{align-items:start;flex-direction:column}.detail{grid-template-columns:110px 1fr;gap:14px}.detail h2{font-size:22px}main{padding:20px 15px 55px}}
+</style>
 </head>
 <body>
-  <div class="ambient"></div>
-  <header class="topbar">
-    <a class="brand" href="#"><span class="brand-mark">F</span><span>FLIX<span class="brand-accent">ZONE</span></span></a>
-    <nav class="main-nav"><a class="active" href="#home">Home</a><a href="#movies">Movies</a><a href="#series">TV Series</a><a href="#trending">Trending</a></nav>
-    <div class="top-actions">
-      <button class="icon-btn" id="searchOpen" aria-label="Search">⌕</button>
-      <button class="admin-trigger" id="adminOpen">Admin</button>
-      <button class="profile" title="Profile">G</button>
-    </div>
-  </header>
-
-  <main id="home">
-    <section class="hero">
-      <div class="hero-backdrop"></div><div class="hero-shade"></div>
-      <div class="hero-content">
-        <div class="eyebrow"><span class="live-dot"></span> FLIXZONE ORIGINALS <span class="eyebrow-line"></span> FEATURED</div>
-        <h1>THE LAST<br><em>FRONTIER</em></h1>
-        <div class="hero-meta"><span class="rating">★ 8.9</span><span>2026</span><span class="meta-dot"></span><span>Action · Sci-Fi</span><span class="meta-dot"></span><span>2h 08m</span><span class="quality">4K UHD</span></div>
-        <p class="hero-copy">Beyond the edge of the known world, one crew must decide what humanity is willing to become to survive.</p>
-        <div class="hero-buttons"><button class="btn-primary" id="heroPlay"><span>▶</span> Watch now</button><button class="btn-glass" id="heroInfo">ⓘ &nbsp; More info</button></div>
-        <div class="hero-progress"><span></span></div><div class="hero-footnote">01 <b>/</b> 04 <span> • &nbsp; FEATURED THIS WEEK</span></div>
-      </div>
-      <div class="hero-side-label">SCROLL TO EXPLORE <span>↓</span></div>
-    </section>
-
-    <section class="content-wrap">
-      <div class="quick-filters">
-        <div><span class="section-kicker">YOUR NEXT OBSESSION</span><h2>Explore <span>FLIXZONE</span></h2></div>
-        <div class="filter-pills" id="filters"><button class="selected" data-filter="All">All</button><button data-filter="Action">Action</button><button data-filter="Drama">Drama</button><button data-filter="Sci-Fi">Sci-Fi</button><button data-filter="Comedy">Comedy</button></div>
-      </div>
-      <section class="shelf" id="trending"><div class="shelf-heading"><div><span class="section-kicker">CAN'T MISS</span><h3>Trending now</h3></div><a href="#movies">View all <span>↗</span></a></div><div class="poster-row" id="trendingRow"></div></section>
-      <section class="shelf" id="movies"><div class="shelf-heading"><div><span class="section-kicker">HANDPICKED FOR YOU</span><h3>Popular movies</h3></div><a href="#movies">View all <span>↗</span></a></div><div class="poster-row" id="popularRow"></div></section>
-      <section class="wide-promo"><div><span class="section-kicker">ONE ACCOUNT. EVERY SCREEN.</span><h3>Your stories.<br><em>Anywhere.</em></h3><p>Pick up right where you left off, on any device.</p><button class="btn-outline" id="learnMore">Discover FLIXZONE <span>→</span></button></div><div class="device-art"><div class="device-screen screen-back"></div><div class="device-screen screen-front"><div class="screen-play">▶</div></div><div class="device-glow"></div></div></section>
-      <section class="shelf" id="series"><div class="shelf-heading"><div><span class="section-kicker">BINGE-WORTHY</span><h3>Top TV series</h3></div><a href="#series">View all <span>↗</span></a></div><div class="poster-row" id="seriesRow"></div></section>
-      <footer><a class="brand footer-brand" href="#"><span class="brand-mark">F</span><span>FLIX<span class="brand-accent">ZONE</span></span></a><span>Stories worth staying in for.</span><span>© 2026 FLIXZONE · Demo experience</span></footer>
-    </section>
-  </main>
-
-  <div class="search-overlay" id="searchOverlay"><div class="search-panel"><button class="close-btn" id="searchClose">×</button><span class="section-kicker">FIND YOUR NEXT WATCH</span><input id="searchInput" placeholder="Search movies, series..." autocomplete="off"><div id="searchResults" class="search-results"><p>Try a title, genre or year.</p></div></div></div>
-  <div class="detail-overlay" id="detailOverlay"><div class="detail-card"><button class="close-btn" id="detailClose">×</button><div class="detail-art" id="detailArt"></div><div class="detail-info"><span class="section-kicker">FLIXZONE COLLECTION</span><h2 id="detailTitle">Title</h2><div class="hero-meta" id="detailMeta"></div><p id="detailDesc"></p><div class="detail-actions"><button class="btn-primary" id="detailPlay">▶ &nbsp; Play trailer</button><button class="btn-glass" id="saveTitle">＋ My list</button></div></div></div></div>
-  <div class="admin-overlay" id="adminOverlay">
-    <section class="admin-panel" aria-label="FLIXZONE Admin Panel">
-      <button class="admin-close" id="adminClose" aria-label="Close">×</button>
-      <div id="adminLoginView">
-        <span class="section-kicker">FLIXZONE CONTROL ROOM</span><h2>Admin sign in</h2>
-        <p>Sign in with the admin account created in Firebase Authentication.</p>
-        <label for="adminEmail">Email</label><input id="adminEmail" type="email" autocomplete="username" placeholder="admin@example.com">
-        <label for="adminPassword">Password</label><input id="adminPassword" type="password" autocomplete="current-password" placeholder="Your password">
-        <div class="admin-actions"><button id="adminLogin">Sign in</button></div>
-      </div>
-      <div id="adminDashboard" hidden>
-        <span class="section-kicker">CONTENT MANAGEMENT</span><h2>Manage titles</h2><p id="adminSignedIn"></p>
-        <form id="movieForm">
-          <input id="movieId" type="hidden">
-          <div class="admin-grid">
-            <div><label for="movieTitle">Movie / Series title *</label><input id="movieTitle" required maxlength="100"></div>
-            <div><label for="movieYear">Year *</label><input id="movieYear" type="number" min="1888" max="2100" required></div>
-            <div><label for="movieGenre">Genre *</label><input id="movieGenre" required placeholder="Action, Drama..."></div>
-            <div><label for="movieType">Type *</label><select id="movieType"><option value="MOVIE">Movie</option><option value="SERIES">TV Series</option></select></div>
-            <div><label for="movieRating">Rating</label><input id="movieRating" type="number" min="0" max="10" step="0.1" value="0"></div>
-            <div><label for="moviePoster">Poster image URL *</label><input id="moviePoster" type="url" required placeholder="https://..."></div>
-          </div>
-          <label for="movieDesc">Description</label><textarea id="movieDesc" maxlength="1000"></textarea>
-          <div class="admin-actions"><button type="submit" id="movieSave">Save title</button><button type="button" class="secondary" id="movieReset">Clear form</button><button type="button" class="secondary" id="adminLogout">Sign out</button></div>
-        </form>
-        <div class="admin-list"><h3>Titles in database</h3><div id="adminMovieList"><p>Loading...</p></div></div>
-      </div>
-      <div class="admin-status" id="adminStatus" role="status"></div>
-    </section>
-  </div>
-  <div class="toast" id="toast"></div>
-  <script type="module" src="app.js"></script>
+<header><div class="nav">
+  <div class="brand">CINE<span>WORLD</span></div>
+  <nav><a href="#home">Home</a><a href="#popular">Popular</a><a href="#toprated">Top Rated</a><a href="#upcoming">Upcoming</a></nav>
+  <div class="actions"><input id="search" class="search" placeholder="Search movies..." aria-label="Search movies"><button class="ghost" id="settings">⚙</button></div>
+</div></header>
+<main id="home">
+  <section class="hero"><div class="hero-content"><div class="eyebrow">Your movie destination</div><h1>Stories worth<br>watching.</h1><p>Explore popular films, discover hidden gems and find your next movie night favourite.</p><button class="gold" onclick="document.getElementById('popular').scrollIntoView({behavior:'smooth'})">Explore movies →</button></div></section>
+  <div id="notice" class="notice"><strong>Connect TMDB to load live movie data.</strong><br>Open ⚙ Settings and add your TMDB API Read Access Token or API Key. The token is stored only in this browser.</div>
+  <section id="popular"><div class="section-head"><div><h2>Popular Movies</h2><p>What everyone is watching</p></div><div class="tabs"><button class="tab active" data-kind="popular">Popular</button><button class="tab" data-kind="now_playing">Now Playing</button></div></div><div class="grid" id="popular-grid"><div class="empty">Add your TMDB key in Settings to display movies.</div></div></section>
+  <section id="toprated"><div class="section-head"><div><h2>Top Rated</h2><p>Audience favourites</p></div></div><div class="grid" id="rated-grid"><div class="empty">Movie listings will appear here.</div></div></section>
+  <section id="upcoming"><div class="section-head"><div><h2>Coming Soon</h2><p>Upcoming releases</p></div></div><div class="grid" id="upcoming-grid"><div class="empty">Upcoming releases will appear here.</div></div></section>
+  <div class="footer">© <span id="year"></span> CineWorld. Movie data and images provided by TMDB.</div>
+</main>
+<div class="modal" id="modal"><div class="dialog"><button class="close" id="close">✕</button><div id="modal-body"></div></div></div>
+<script>
+const API='https://api.themoviedb.org/3', IMG='https://image.tmdb.org/t/p/w500';
+let credential=localStorage.getItem('cineworld_tmdb')||'', authType=localStorage.getItem('cineworld_auth_type')||'bearer', currentKind='popular';
+const $=id=>document.getElementById(id);
+$('year').textContent=new Date().getFullYear();
+function headers(){return authType==='bearer'?{Authorization:'Bearer '+credential, 'Content-Type':'application/json;charset=utf-8'}:{}}
+function endpoint(path){return authType==='key'?API+path+(path.includes('?')?'&':'?')+'api_key='+encodeURIComponent(credential):API+path}
+async function api(path){if(!credential)throw Error('Add your TMDB credential in Settings first.');let r=await fetch(endpoint(path),{headers:headers()});if(!r.ok)throw Error('TMDB request failed ('+r.status+'). Check your key/token and try again.');return r.json()}
+function poster(p){return p?IMG+p:'https://placehold.co/500x750/171d2b/ffffff?text=No+Poster'}
+function card(m){return `<article class="movie" onclick="showMovie(${m.id})"><div class="poster"><img loading="lazy" src="${poster(m.poster_path)}" alt="${safe(m.title)}"><span class="rating">★ ${Number(m.vote_average||0).toFixed(1)}</span></div><h3>${safe(m.title)}</h3><div class="meta">${(m.release_date||'').slice(0,4)||'Release date TBA'}</div></article>`}
+function safe(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+async function loadList(path,target){$(target).innerHTML='<div class="empty">Loading movies…</div>';try{let d=await api(path);$(target).innerHTML=d.results?.length?d.results.map(card).join(''):'<div class="empty">No movies found.</div>'}catch(e){$(target).innerHTML='<div class="empty">'+safe(e.message)+'</div>'}}
+async function loadAll(){if(!credential)return;$('notice').style.display='none';await Promise.all([loadList('/movie/'+currentKind+'?language=en-US&page=1','popular-grid'),loadList('/movie/top_rated?language=en-US&page=1','rated-grid'),loadList('/movie/upcoming?language=en-US&page=1','upcoming-grid')])}
+async function showMovie(id){$('modal').classList.add('show');$('modal-body').innerHTML='<div class="load">Loading movie details…</div>';try{let m=await api('/movie/'+id+'?language=en-US');$('modal-body').innerHTML=`<div class="detail"><img src="${poster(m.poster_path)}" alt="${safe(m.title)} poster"><div><div class="eyebrow">Movie details</div><h2>${safe(m.title)}</h2><div class="meta">★ ${Number(m.vote_average||0).toFixed(1)} · ${(m.release_date||'').slice(0,4)} · ${m.runtime||'—'} min</div><p>${safe(m.overview||'No overview available.')}</p><p class="meta">Genres: ${(m.genres||[]).map(g=>safe(g.name)).join(', ')||'—'}</p></div></div>`}catch(e){$('modal-body').textContent=e.message}}
+$('settings').onclick=()=>{$('modal').classList.add('show');$('modal-body').innerHTML=`<h2>TMDB Settings</h2><p class="small">Connect The Movie Database to show live posters and movie information. Create an API credential in your TMDB account settings.</p><label>Credential type</label><select id="auth-type" class="key-input"><option value="bearer">API Read Access Token</option><option value="key">API Key (v3)</option></select><label>TMDB credential</label><input id="tmdb-key" class="key-input" type="password" placeholder="Paste your TMDB credential"><p class="small">This static website sends the credential from your browser directly to api.themoviedb.org. Anyone who can inspect this browser session may be able to see it. Do not use a private or shared computer.</p><button class="gold" id="save-key">Save & Load Movies</button> <button class="ghost" id="clear-key">Clear</button>`;$('auth-type').value=authType;$('tmdb-key').value=credential;$('save-key').onclick=()=>{credential=$('tmdb-key').value.trim();authType=$('auth-type').value;localStorage.setItem('cineworld_tmdb',credential);localStorage.setItem('cineworld_auth_type',authType);$('modal').classList.remove('show');loadAll()};$('clear-key').onclick=()=>{credential='';localStorage.removeItem('cineworld_tmdb');localStorage.removeItem('cineworld_auth_type');$('modal').classList.remove('show');$('notice').style.display='block';['popular-grid','rated-grid','upcoming-grid'].forEach(id=>$(id).innerHTML='<div class="empty">Add your TMDB key in Settings to display movies.</div>')}}
+$('close').onclick=()=>$('modal').classList.remove('show');$('modal').onclick=e=>{if(e.target===$('modal'))$('modal').classList.remove('show')};
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));b.classList.add('active');currentKind=b.dataset.kind;loadList('/movie/'+currentKind+'?language=en-US&page=1','popular-grid')});
+let timer; $('search').addEventListener('input',e=>{clearTimeout(timer);let q=e.target.value.trim();if(!q){loadList('/movie/'+currentKind+'?language=en-US&page=1','popular-grid');return}timer=setTimeout(async()=>{try{let d=await api('/search/movie?query='+encodeURIComponent(q)+'&include_adult=false&language=en-US&page=1');$('popular-grid').innerHTML=d.results?.length?d.results.map(card).join(''):'<div class="empty">No matching movies.</div>'}catch(err){$('popular-grid').innerHTML='<div class="empty">'+safe(err.message)+'</div>'}},350)});
+if(credential)loadAll();
+</script>
 </body></html>

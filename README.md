@@ -1,27 +1,25 @@
-# FLIXZONE — Firebase-connected starter
+# CineWorld
 
-Dark-theme movie catalog prototype connected to Firebase project `flixzone-a462a`.
+A responsive movie discovery website powered by The Movie Database (TMDB).
 
-## Included
-- Firebase Email/Password admin sign-in
-- Firestore movie catalog read
-- Admin dashboard to add, edit and delete movie metadata
-- Existing FLIXZONE responsive UI, search, genre filters and watchlist
-- Demo catalog remains visible until at least one Firestore movie exists
+## Files
+- `index.html` — complete website (HTML, CSS and JavaScript in one file)
+- `.nojekyll` — prevents GitHub Pages from applying Jekyll processing
 
-## Required Firebase setup
-1. In Firebase Authentication, enable Email/Password and create the admin user.
-2. In Firestore Database > Rules, paste the contents of `firestore.rules`.
-3. Replace `REPLACE_WITH_ADMIN_EMAIL` with the exact admin email address created in Firebase Authentication, then Publish.
-4. In Authentication > Settings > Authorized domains, ensure the domain used to host this site is listed. For local testing, use a local web server (not `file://`).
-5. Upload the site to a static host such as Firebase Hosting or GitHub Pages. Firebase SDK imports use the browser CDN.
+## Publish with GitHub Pages
+1. Create a **public** repository named `cineworld` in your GitHub account.
+2. Upload `index.html`, `README.md`, and `.nojekyll` to the repository root.
+3. Open **Settings → Pages**.
+4. Under **Build and deployment**, choose **Deploy from a branch**.
+5. Select branch **main** and folder **/(root)**, then Save.
+6. Wait for the Pages deployment. Your site address will be:
+   `https://gimhanchirath.github.io/cineworld/`
 
-## Run locally
-A local static server is required because this uses JavaScript ES modules. For example, from this folder run `python -m http.server 8000`, then open `http://localhost:8000`.
+## Connect movie data
+1. Create/sign in to a TMDB account and request an API credential from account settings.
+2. Open your published site and press the ⚙ button.
+3. Choose credential type and paste the credential, then Save.
 
-## Important limitations
-- This phase connects Firebase Authentication and Firestore only.
-- TMDB has not yet been integrated. The visible sample catalog is demo content; movies added through Admin are saved in Firestore.
-- Posters should use valid image URLs. Firebase Storage is not configured.
-- No movie files are hosted and no streaming source is connected. Only use video sources you own or are licensed to distribute.
-- Firestore public reads are enabled for the movie catalog; writes are restricted by the admin email in the rules. Do not publish until the placeholder email has been replaced and the rules have been published.
+**Security note:** GitHub Pages is static hosting. A credential entered into this browser is sent directly to TMDB and saved in that browser's local storage. Do not hard-code a private credential into the public repository. For a production site where visitors should not see an API credential, use a server-side proxy or serverless function.
+
+Movie metadata and images are supplied by TMDB. This project is an independent fan-made interface and is not endorsed by TMDB.
